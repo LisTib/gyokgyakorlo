@@ -513,7 +513,7 @@ function render(){
   const f=document.querySelector('#tAns input');if(f)f.focus();
 }
 function feedback(kind,html){const fb=$('fb');fb.className='fb '+kind;fb.innerHTML=html}
-function updScore(){$('sc').textContent=`Helyes: ${state.score} / ${state.total}`;$('st').textContent=`Streak: ${state.streak}`}
+function updScore(){$('sc').textContent=`Helyes: ${state.score} / ${state.total}`;$('st').textContent=`Streak: ${state.streak}${state.streak >= 2 ? " 🔥" : ""}`}
 function val(id){const e=$(id);return e?e.value.trim():''}
 function parseQ(s){
   s=s.replace(/[−–]/g,'-').replace(/\s+/g,'').replace(',','.');
