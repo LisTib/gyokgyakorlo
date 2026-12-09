@@ -488,7 +488,7 @@ const radInput=(id,w)=>`<span class="sq"><span class="sy">√</span><span class=
 
 function newTask(){
   const m=state.mode==='mix'?pick(['ki','be','ov','sz','os','hv']):state.mode;
-  state.task=MODES[m].gen(state.diff);state.done=false;state.tries=0;state.counted=false;render();
+  state.task=MODES[m].gen(state.diff);state.done=false;state.tries=0;state.counted=false;if (window.Gamify) Gamify.newTask();render();
 }
 function render(){
   const t=state.task;
@@ -553,7 +553,7 @@ function check(rel){
   }catch(e){if(typeof e==='string'){feedback('warn',e);return}throw e}
   let extra='';
   if(res==='ok1'){res='ok';extra=`<br><span style="font-weight:400">Megjegyzés: ${rad(1)} = 1, ezért a gyökjel el is hagyható – elég a számot beírni, a gyökjel alatti mezőt pedig üresen hagyni.</span>`}
-  if(!state.counted){state.counted=true;state.total++;if(res==='ok'){state.score++;state.streak++}else state.streak=0}
+  if(!state.counted){state.counted=true;state.total++;if(res==='ok'){state.score++;state.streak++}else state.streak=0;if (window.Gamify) Gamify.report({ task: t.mode, correct: !!(res==='ok') });}
   state.tries++;
   if(res==='ok'){
     state.done=true;$('bCheck').style.display='';$('bCheck').textContent='Következő feladat';
@@ -578,7 +578,7 @@ function finalHTML(t){
 function showSteps(){
   const t=state.task;
   if(!state.done){
-    if(!state.counted){state.counted=true;state.total++;state.streak=0;updScore()}
+    if(!state.counted){state.counted=true;state.total++;state.streak=0;updScore();if (window.Gamify) Gamify.report({ task: t.mode, correct: !!false });}
     state.done=true;$('bCheck').style.display='';$('bCheck').textContent='Következő feladat';
   }
   const h=t.steps.map(s=>`<div class="step">${s.w?`<div class="why">${s.w}</div>`:''}${s.m?`<div class="mm m">${s.m}</div>`:''}</div>`).join('');
@@ -611,5 +611,7 @@ function init(){
 }
 if(typeof document!=='undefined')init();
 </script>
+<script src="https://webfelgen.hu/static/gamify.js"></script>
+<script>if (window.Gamify) Gamify.init({ topic: 'gyok' });</script>
 </body>
 </html>
